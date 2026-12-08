@@ -1,0 +1,35 @@
+initialize:
+  - run: |
+      set -e
+      if ! command -v python3 >/dev/null 2>&1; then
+        apt-get update
+        apt-get install -y python3 python3-pip python3-venv
+      fi
+      python3 --version
+
+maintenance:
+  - run: |
+      set -e
+      python3 -m pip install --upgrade pip
+      python3 -m pip install -r requirements.txt
+      python3 -c "import requests; print('requests', requests.__version__)"
+
+knowledge:
+  - name: run-loop
+    contents: |
+      Jalankan loop POST reinstatement secara headless (tanpa prompt interaktif):
+
+      export LOOP_TOKEN="<bearer token, tanpa prefix 'Bearer '>"
+      python3 reinstatement.py --count 100 --prefix SAKELK --digits 12 --sleep 5 --max-runtime 900
+
+      Progres disimpan di state.json; perintah yang sama akan melanjutkan, bukan mengulang.
+      Hasil detail di hasil.csv, ringkasan mesin-terbaca di summary.json.
+      Exit code: 0 selesai, 2 token ditolak, 4 berhenti karena --max-runtime (lanjutkan dengan perintah sama).
+  - name: verify
+    contents: |
+      python3 -m py_compile reinstatement.py
+      python3 reinstatement.py --help
+  - name: report
+    contents: |
+      Baca summary.json lalu laporkan: attempted/target, stats per kategori,
+      daftar found (sales number SUCCESS), dan stopped_reason.

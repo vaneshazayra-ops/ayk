@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+
+# catatan asli berisi token; versi bersih ada di SPEC.md
+logika-awal.txt
+
+# artefak runtime
+state.json
+summary.json
+hasil.csv
+*.tmp
+
+# file kandidat pribadi
+candidates.txt
